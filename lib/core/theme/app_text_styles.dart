@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// Material 3 typography scale configured with bundled `Cairo` font and tabular numerals.
+import 'figma_tokens.dart';
+
+/// Material text theme assembled from the Figma Cairo scale in [FxType].
+///
+/// Sizes and weights come from the design system, not from Material defaults, so a
+/// screen that uses `theme.textTheme.titleLarge` is already on the design scale.
 class AppTextStyles {
   const AppTextStyles._();
 
-  static const String fontFamily = 'Cairo';
+  static const String fontFamily = FxType.family;
   static const List<FontFeature> tabularFigures = <FontFeature>[
     FontFeature.tabularFigures(),
   ];
@@ -14,93 +19,31 @@ class AppTextStyles {
     required Color primaryColor,
     required Color secondaryColor,
   }) {
-    final base = isDark ? Typography.material2021().white : Typography.material2021().black;
+    TextStyle on(Color color) => TextStyle(color: color);
+    final Color strong = isDark ? AppTextStyles.darkStrong : FxColors.textStrong;
+    final Color bodyColor = isDark ? AppTextStyles.darkBody : FxColors.textBody;
+    final Color muted = isDark ? AppTextStyles.darkMuted : FxColors.textMuted;
 
-    return base
-        .apply(
-          fontFamily: fontFamily,
-          bodyColor: primaryColor,
-          displayColor: primaryColor,
-        )
-        .copyWith(
-          displaySmall: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 32,
-            fontWeight: FontWeight.w800,
-            height: 1.25,
-            fontFeatures: tabularFigures,
-          ),
-          headlineMedium: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            height: 1.3,
-            fontFeatures: tabularFigures,
-          ),
-          headlineSmall: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            height: 1.35,
-            fontFeatures: tabularFigures,
-          ),
-          titleLarge: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
-            height: 1.35,
-            fontFeatures: tabularFigures,
-          ),
-          titleMedium: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            height: 1.4,
-            fontFeatures: tabularFigures,
-          ),
-          titleSmall: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            height: 1.4,
-            color: secondaryColor,
-            fontFeatures: tabularFigures,
-          ),
-          bodyLarge: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-            height: 1.5,
-            fontFeatures: tabularFigures,
-          ),
-          bodyMedium: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            height: 1.5,
-            fontFeatures: tabularFigures,
-          ),
-          bodySmall: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w400,
-            height: 1.45,
-            color: secondaryColor,
-            fontFeatures: tabularFigures,
-          ),
-          labelLarge: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            fontFeatures: tabularFigures,
-          ),
-          labelSmall: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w600,
-            color: secondaryColor,
-            fontFeatures: tabularFigures,
-          ),
-        );
+    return TextTheme(
+      displayLarge: FxType.display.copyWith(fontSize: 34, color: strong),
+      displayMedium: FxType.display.copyWith(color: strong),
+      displaySmall: FxType.display.copyWith(color: strong),
+      headlineLarge: FxType.h1.copyWith(fontSize: 26, color: strong),
+      headlineMedium: FxType.h1.copyWith(color: strong),
+      headlineSmall: FxType.h2.copyWith(color: strong),
+      titleLarge: FxType.h3.copyWith(color: strong),
+      titleMedium: FxType.title.copyWith(color: strong),
+      titleSmall: FxType.label.copyWith(color: bodyColor),
+      bodyLarge: FxType.bodyStrong.copyWith(color: strong),
+      bodyMedium: FxType.body.copyWith(color: bodyColor),
+      bodySmall: FxType.bodySmall.copyWith(color: muted),
+      labelLarge: FxType.label.copyWith(color: bodyColor),
+      labelMedium: FxType.caption.copyWith(color: muted),
+      labelSmall: FxType.caption.copyWith(color: muted),
+    );
   }
+
+  static const Color darkStrong = Color(0xFFF1F5F9);
+  static const Color darkBody = Color(0xFFE2E8F0);
+  static const Color darkMuted = Color(0xFFCBD5E1);
 }

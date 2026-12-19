@@ -1,33 +1,39 @@
 import 'package:flutter/material.dart';
 
-/// Soft, calm semantic color palette derived from [ColorScheme.fromSeed].
+import 'figma_tokens.dart';
+
+/// Semantic colour roles for the app, sourced from the Figma design system.
+///
+/// Every value here is an alias of [FxColors]; nothing is invented locally, so a
+/// change in the design system flows through the whole app.
 class AppColors {
   const AppColors._();
 
-  static const Color seedPrimary = Color(0xFF1E3A8A);
-  static const Color subtleAccent = Color(0xFF0EA5E9);
+  static const Color seedPrimary = FxColors.primary;
+  static const Color subtleAccent = FxColors.primaryDark;
 
   // Neutral surfaces (Light)
-  static const Color lightBackground = Color(0xFFF7F9FC);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceVariant = Color(0xFFF1F5F9);
-  static const Color lightOutline = Color(0xFFE2E8F0);
-  static const Color lightTextPrimary = Color(0xFF0F172A);
-  static const Color lightTextSecondary = Color(0xFF475569);
+  static const Color lightBackground = FxColors.background;
+  static const Color lightSurface = FxColors.surface;
+  static const Color lightSurfaceVariant = FxColors.surfaceSubtle;
+  static const Color lightOutline = FxColors.border;
+  static const Color lightTextPrimary = FxColors.textStrong;
+  static const Color lightTextSecondary = FxColors.textMuted;
 
-  // Neutral surfaces (Dark)
+  // Neutral surfaces (Dark) — the design is light-only; these are the calm
+  // counterparts used when the user turns dark mode on in code.
   static const Color darkBackground = Color(0xFF0B1120);
-  static const Color darkSurface = Color(0xFF162032);
+  static const Color darkSurface = Color(0xFF141C2E);
   static const Color darkSurfaceVariant = Color(0xFF1E293B);
-  static const Color darkOutline = Color(0xFF334155);
+  static const Color darkOutline = Color(0xFF2B3445);
   static const Color darkTextPrimary = Color(0xFFF1F5F9);
   static const Color darkTextSecondary = Color(0xFFCBD5E1);
 
   // Semantic colors
-  static const Color success = Color(0xFF0F9D68);
-  static const Color warning = Color(0xFFD97706);
-  static const Color error = Color(0xFFDC2626);
-  static const Color info = Color(0xFF0284C7);
+  static const Color success = FxColors.success;
+  static const Color warning = FxColors.warning;
+  static const Color error = FxColors.danger;
+  static const Color info = FxColors.primary;
 
   static ColorScheme buildScheme({
     required Color primarySeed,

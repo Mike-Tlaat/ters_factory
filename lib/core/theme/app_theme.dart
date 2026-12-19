@@ -28,7 +28,7 @@ class AppTheme {
     final Color textSec = isDark ? AppColors.darkTextSecondary : tokens.textSecondary;
     final Color border = isDark ? AppColors.darkOutline : tokens.border;
     final Color primary = isDark ? tokens.primaryLight : tokens.primary;
-    final double minButtonHeight = _isDesktopPlatform ? 40 : 48;
+    final double minButtonHeight = _isDesktopPlatform ? 44 : 50;
 
     final scheme =
         AppColors.buildScheme(
@@ -69,7 +69,7 @@ class AppTheme {
       border: border,
     );
 
-    final buttonShape = RoundedRectangleBorder(borderRadius: AppRadius.control);
+    final buttonShape = RoundedRectangleBorder(borderRadius: AppRadius.button);
 
     return ThemeData(
       useMaterial3: true,

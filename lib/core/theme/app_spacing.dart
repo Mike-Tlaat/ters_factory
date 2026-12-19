@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// Standardized spacing and corner radius design tokens used app-wide.
+import 'figma_tokens.dart';
+
+/// Spacing scale, sourced from the Figma spacing row (4 8 12 16 20 24 32 40 48 64).
 class AppSpacing {
   const AppSpacing._();
 
-  static const double xxs = 4;
-  static const double xs = 8;
-  static const double sm = 12;
-  static const double md = 16;
-  static const double lg = 24;
-  static const double xl = 32;
-  static const double xxl = 48;
+  static const double xxs = FxSpace.xxs;
+  static const double xs = FxSpace.xs;
+  static const double sm = FxSpace.sm;
+  static const double md = FxSpace.md;
+  static const double lg = FxSpace.lg;
+  static const double xl = FxSpace.xl;
+  static const double xxl = FxSpace.xxl;
 
-  static const EdgeInsets pageMobile = EdgeInsets.all(md);
-  static const EdgeInsets pageDesktop = EdgeInsets.all(lg);
-  static const EdgeInsets cardPadding = EdgeInsets.all(md);
-  static const EdgeInsets cardCompact = EdgeInsets.all(sm);
+  static const EdgeInsets pageMobile = FxSpace.pageMobile;
+  static const EdgeInsets pageDesktop = FxSpace.pageDesktop;
+  static const EdgeInsets cardPadding = EdgeInsets.all(FxSpace.md);
+  static const EdgeInsets cardCompact = EdgeInsets.all(FxSpace.sm);
 
   /// Adaptive horizontal/vertical page padding based on viewport width.
   static EdgeInsets pagePaddingForWidth(double width) {
@@ -23,28 +25,29 @@ class AppSpacing {
   }
 }
 
-/// Standardized corner radii tokens.
+/// Corner radii, sourced from the Figma radius samples.
 class AppRadius {
   const AppRadius._();
 
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 24;
+  static const double sm = FxRadius.chip;
+  static const double md = FxRadius.field;
+  static const double lg = FxRadius.card;
+  static const double xl = FxRadius.sheet;
 
-  static final BorderRadius card = BorderRadius.circular(lg);
-  static final BorderRadius control = BorderRadius.circular(md);
-  static final BorderRadius chip = BorderRadius.circular(sm);
+  static final BorderRadius card = FxRadius.cardR;
+  static final BorderRadius control = FxRadius.fieldR;
+  static final BorderRadius chip = FxRadius.chipR;
+  static final BorderRadius button = FxRadius.buttonR;
 }
 
 /// Responsive layout breakpoints and context helpers.
 class AppBreakpoints {
   const AppBreakpoints._();
 
-  static const double compactMax = 600;
-  static const double mediumMax = 1024;
+  static const double compactMax = FxLayout.phoneMax;
+  static const double mediumMax = FxLayout.tabletMax;
   static const double formMaxWidth = 680;
-  static const double contentMaxWidth = 1160;
+  static const double contentMaxWidth = FxLayout.contentMaxWidth;
 }
 
 extension ResponsiveContextX on BuildContext {
