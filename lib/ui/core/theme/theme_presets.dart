@@ -1,36 +1,37 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/figma_tokens.dart';
 
 /// All 25 customizable design tokens matching the Custom Theme Studio.
 @immutable
 class CustomThemeTokens {
   const CustomThemeTokens({
-    this.primary = const Color(0xFF1E3A8A),
-    this.primaryLight = const Color(0xFF3B82F6),
-    this.primaryDark = const Color(0xFF172554),
-    this.secondary = const Color(0xFF0EA5E9),
-    this.background = const Color(0xFFF8FAFC),
-    this.surface = const Color(0xFFFFFFFF),
-    this.surfaceVariant = const Color(0xFFF1F5F9),
-    this.sidebarBg = const Color(0xFF0F172A),
-    this.sidebarText = const Color(0xFFE2E8F0),
-    this.sidebarActiveBg = const Color(0xFF1E40AF),
-    this.headerBg = const Color(0xFFFFFFFF),
-    this.headerText = const Color(0xFF0F172A),
-    this.textPrimary = const Color(0xFF0F172A),
-    this.textSecondary = const Color(0xFF475569),
-    this.textMuted = const Color(0xFF64748B),
-    this.border = const Color(0xFFE2E8F0),
-    this.danger = const Color(0xFFEF4444),
-    this.edit = const Color(0xFFF59E0B),
-    this.save = const Color(0xFF10B981),
-    this.add = const Color(0xFF3B82F6),
-    this.warning = const Color(0xFFF97316),
-    this.info = const Color(0xFF0284C7),
-    this.tableHeaderBg = const Color(0xFFF1F5F9),
-    this.tableHeaderText = const Color(0xFF1E293B),
-    this.badgeBg = const Color(0xFFEFF6FF),
+    this.primary = FxColors.primary,
+    this.primaryLight = FxColors.primary,
+    this.primaryDark = FxColors.primaryDark,
+    this.secondary = FxColors.primaryDark,
+    this.background = FxColors.background,
+    this.surface = FxColors.surface,
+    this.surfaceVariant = FxColors.surfaceSubtle,
+    this.sidebarBg = FxColors.textStrong,
+    this.sidebarText = FxColors.primaryTint,
+    this.sidebarActiveBg = FxColors.primary,
+    this.headerBg = FxColors.surface,
+    this.headerText = FxColors.textStrong,
+    this.textPrimary = FxColors.textStrong,
+    this.textSecondary = FxColors.textBody,
+    this.textMuted = FxColors.textMuted,
+    this.border = FxColors.border,
+    this.danger = FxColors.danger,
+    this.edit = FxColors.warning,
+    this.save = FxColors.success,
+    this.add = FxColors.primary,
+    this.warning = FxColors.warning,
+    this.info = FxColors.primary,
+    this.tableHeaderBg = FxColors.surfaceSubtle,
+    this.tableHeaderText = FxColors.textBody,
+    this.badgeBg = FxColors.primaryTint,
   });
 
   final Color primary;
@@ -173,18 +174,10 @@ String colorToHex(Color color) {
 final List<ThemePreset> kThemePresets = <ThemePreset>[
   const ThemePreset(
     id: 'default',
-    nameAr: 'الأزرق الكلاسيكي',
-    nameEn: 'Default Classic',
-    primaryHex: '#1e3a8a',
-    tokens: CustomThemeTokens(
-      primary: Color(0xFF1E3A8A),
-      primaryLight: Color(0xFF3B82F6),
-      primaryDark: Color(0xFF172554),
-      secondary: Color(0xFF2563EB),
-      background: Color(0xFFF8FAFC),
-      sidebarBg: Color(0xFF0F172A),
-      sidebarActiveBg: Color(0xFF1E40AF),
-    ),
+    nameAr: 'أزرق فرصة (الافتراضي)',
+    nameEn: 'TERS Blue (default)',
+    primaryHex: '#2f4cc0',
+    tokens: CustomThemeTokens(),
   ),
   const ThemePreset(
     id: 'ocean',
